@@ -23,6 +23,8 @@ speaker 44.6, and reports read through machine translation **58.6**. At night th
 gap is not about language. It is about **who, or what, reads the report**. This figure is hidden from the customers,
 who are told "under an hour, for every customer" (FS-2), and from agents, who see only their team's median.
 
+![Figure 1. The hidden figure: median minutes to freeze, by group and shift (synthetic data).](../figures/fig1_hidden_figure.png)
+
 **The mechanism (F2, observed).** Victor asked why trusting a translation would make the freeze *slower*. The answer
 in my world is the **misread case type**. One in eight machine-translated reports (12.5%) was first filed as
 "transfer status" or "fees". A misread report sits in the wrong queue: median 305 minutes. Misreads are only 12.5% of
@@ -30,10 +32,14 @@ reports but cause **75%** of the extra minutes. Trusting the machine does not sl
 on the *wrong* case. The customer's own words show this: *"I have messaged three times, but your answer is about a
 delay"* (CM-01, fictitious).
 
+![Figure 2. Where the extra minutes come from (synthetic data).](../figures/fig6_mechanism.png)
+
 **Where to draw the line (F3, observed).** The engine already gives each message a confidence score. Below 0.75,
 28% of machine-translated reports are misread; above it, 3%. A line at 0.75 catches 87% of misreads and sends about
 51 reports a week (about 26 native-speaker hours) to a person. This makes the decision an **automation threshold**, not
 just a routing rule.
+
+![Figure 3. Misread rate by translation confidence, with the proposed 0.75 line (synthetic data).](../figures/fig2_threshold.png)
 
 **A total that misleads (F5, emergent).** All corridors together, 75% of English reports are frozen before the money
 leaves, against 51% of machine-translated ones. That looks like a 24-point language penalty. But English reports
@@ -42,9 +48,13 @@ Philippines, where money leaves within an hour. Inside each corridor the gap is 
 `planted.md` says this; it comes from language following corridor (P3) and payout speed following corridor (P14).
 It tells me where minutes matter most: Brazil and the Philippines.
 
+![Figure 4. Share of reports frozen before payout: the total and by corridor (synthetic data).](../figures/fig4_money_by_corridor.png)
+
 **Doubt is punished (F4, emergent).** When an agent doubts a translation and asks a colleague, the report is read
 correctly but frozen later (day 76 vs 44 minutes; night 161 vs 109), because the colleague may not be on shift.
 And agents doubt less when busy: 21% pass reports on when the queue is short, 7% when it is long.
+
+![Figure 5. Overrides: slower freezes, and fewer when the queue is long (synthetic data).](../figures/fig3_override.png)
 
 **Only scale shows it (F6, emergent).** Just 49 Yoruba scam reports arrived at night all year (0.06% of rows). Their
 median wait was 392 minutes, because no Yoruba speaker ever works nights and the engine is least sure of Yoruba.
@@ -138,15 +148,15 @@ that customers who write in Tagalog are understood the first time.
 
 ## References
 
-Barney, J. (1991) 'Firm resources and sustained competitive advantage', *Journal of Management*, 17(1), pp. 99-120.
-Bass, B.M. (1985) *Leadership and Performance Beyond Expectations*. New York: Free Press.
-Burns, J.M. (1978) *Leadership*. New York: Harper & Row.
-Central Statistics Office (2023) *Census of Population 2022 Profile 5: Diversity, Migration, Ethnicity, Irish Travellers and Religion*. Cork: CSO.
-Financial Conduct Authority (2024) *Final Notice: Starling Bank Limited*, 27 September. Available at: fca.org.uk/publication/final-notices/starling-bank-limited-2024.pdf.
-Heifetz, R.A. (1994) *Leadership Without Easy Answers*. Cambridge, MA: Harvard University Press.
-Heifetz, R.A., Grashow, A. and Linsky, M. (2009) *The Practice of Adaptive Leadership*. Boston: Harvard Business Press.
-Parasuraman, R. and Manzey, D.H. (2010) 'Complacency and bias in human use of automation: an attentional integration', *Human Factors*, 52(3), pp. 381-410.
-Schein, E.H. (2010) *Organizational Culture and Leadership*. 4th edn. San Francisco: Jossey-Bass.
-Skitka, L.J., Mosier, K.L. and Burdick, M. (1999) 'Does automation bias decision-making?', *International Journal of Human-Computer Studies*, 51(5), pp. 991-1006.
-Taira, B.R., Kreger, V., Orue, A. and Diamond, L.C. (2021) 'A pragmatic assessment of Google Translate for emergency department instructions', *Journal of General Internal Medicine*, 36(11), pp. 3361-3365.
-UK Finance (2025) *Annual Fraud Report 2025* (press release). London: UK Finance.
+- Barney, J. (1991) 'Firm resources and sustained competitive advantage', *Journal of Management*, 17(1), pp. 99-120.
+- Bass, B.M. (1985) *Leadership and Performance Beyond Expectations*. New York: Free Press.
+- Burns, J.M. (1978) *Leadership*. New York: Harper & Row.
+- Central Statistics Office (2023) *Census of Population 2022 Profile 5: Diversity, Migration, Ethnicity, Irish Travellers and Religion*. Cork: CSO.
+- Financial Conduct Authority (2024) *Final Notice: Starling Bank Limited*, 27 September. Available at: fca.org.uk/publication/final-notices/starling-bank-limited-2024.pdf.
+- Heifetz, R.A. (1994) *Leadership Without Easy Answers*. Cambridge, MA: Harvard University Press.
+- Heifetz, R.A., Grashow, A. and Linsky, M. (2009) *The Practice of Adaptive Leadership*. Boston: Harvard Business Press.
+- Parasuraman, R. and Manzey, D.H. (2010) 'Complacency and bias in human use of automation: an attentional integration', *Human Factors*, 52(3), pp. 381-410.
+- Schein, E.H. (2010) *Organizational Culture and Leadership*. 4th edn. San Francisco: Jossey-Bass.
+- Skitka, L.J., Mosier, K.L. and Burdick, M. (1999) 'Does automation bias decision-making?', *International Journal of Human-Computer Studies*, 51(5), pp. 991-1006.
+- Taira, B.R., Kreger, V., Orue, A. and Diamond, L.C. (2021) 'A pragmatic assessment of Google Translate for emergency department instructions', *Journal of General Internal Medicine*, 36(11), pp. 3361-3365.
+- UK Finance (2025) *Annual Fraud Report 2025* (press release). London: UK Finance.
