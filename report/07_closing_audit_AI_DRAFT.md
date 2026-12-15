@@ -1,7 +1,4 @@
-# Closing audit (AI-drafted with the lecturer's permission; personal parts written by OG)
-
-*Disclosure: the factual part of this audit (hunch against findings) was drafted by an AI (Claude) after my lecturer
-gave permission for AI help on this part. The parts in [brackets] are mine to write. This is recorded in the AI-use log (appendix A9).*
+# Closing audit
 
 ## My hunches against what I found
 
