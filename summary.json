@@ -601,6 +601,64 @@
     },
     "share_of_all_scam_fraud": 0.24
   },
+  "threshold_options": [
+    {
+      "threshold": 0.6,
+      "reports_per_week": 8.6,
+      "native_hours_per_week": 4.3,
+      "night_reports_per_week": 1.7,
+      "share_of_misreads_caught": 0.392,
+      "misread_rate_below": 0.753
+    },
+    {
+      "threshold": 0.65,
+      "reports_per_week": 17.1,
+      "native_hours_per_week": 8.6,
+      "night_reports_per_week": 3.3,
+      "share_of_misreads_caught": 0.573,
+      "misread_rate_below": 0.558
+    },
+    {
+      "threshold": 0.7,
+      "reports_per_week": 30.8,
+      "native_hours_per_week": 15.4,
+      "night_reports_per_week": 5.7,
+      "share_of_misreads_caught": 0.739,
+      "misread_rate_below": 0.409
+    },
+    {
+      "threshold": 0.75,
+      "reports_per_week": 51.3,
+      "native_hours_per_week": 25.7,
+      "night_reports_per_week": 9.0,
+      "share_of_misreads_caught": 0.873,
+      "misread_rate_below": 0.281
+    },
+    {
+      "threshold": 0.8,
+      "reports_per_week": 74.7,
+      "native_hours_per_week": 37.4,
+      "night_reports_per_week": 13.4,
+      "share_of_misreads_caught": 0.941,
+      "misread_rate_below": 0.206
+    },
+    {
+      "threshold": 0.85,
+      "reports_per_week": 97.3,
+      "native_hours_per_week": 48.6,
+      "night_reports_per_week": 17.2,
+      "share_of_misreads_caught": 0.963,
+      "misread_rate_below": 0.163
+    },
+    {
+      "threshold": 0.9,
+      "reports_per_week": 112.1,
+      "native_hours_per_week": 56.0,
+      "night_reports_per_week": 19.5,
+      "share_of_misreads_caught": 0.994,
+      "misread_rate_below": 0.146
+    }
+  ],
   "what_if": {
     "label": "WHAT-IF ESTIMATE inside the synthetic world, not an observed result",
     "method": "machine-translated reports below the line get the median freeze time of native-speaker reports in the same shift and queue band",

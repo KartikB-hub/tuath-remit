@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuath Remit (fictitious): your scam report, read by a person who speaks your language</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="banner"><div class="wrap"><strong>Tuath Remit is a fictitious firm</strong>, made up for a student project. The numbers come from
+<strong>synthetic data</strong>, not real customers.</div></div>
+<div class="wrap">
+<header class="top">
+  <div class="brand">Tuath Remit</div>
+  <p class="small">For our customers who send money home to Brazil, India, the Philippines and Nigeria.</p>
+  <div class="langs" id="lp_langs" role="group" aria-label="Language"></div>
+  <h1 id="lp_h1"></h1>
+  <p class="lead" id="lp_lead_en">If you tell us about a scam in your own language, and our translation tool is not sure what you wrote,
+  we want a person who speaks your language to read it first. We are asking our board to approve this change.</p>
+  <p class="small" id="lp_note"></p>
+</header>
+
+<h2>Three things that are true today</h2>
+<div class="card">
+  <h3 style="margin-top:0">1. Machine translation sometimes gets scam reports wrong.</h3>
+  <p id="c1"></p>
+  <div class="source" id="c1s"></div>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">2. A person who speaks your language freezes the money sooner.</h3>
+  <p id="c2"></p>
+  <div class="source" id="c2s"></div>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">3. You can write to us in five languages.</h3>
+  <p>English, Tagalog, Portuguese, Hindi and Yoruba.</p>
+  <div class="source"><b>Source</b> file: data/support_contacts.csv · column <code>language</code> has these five values: en, tl, pt, hi, yo.</div>
+</div>
+
+<h2>What you can do</h2>
+<p><a href="app.html#voice"><button type="button" id="lp_cta"></button></a></p>
+<p>You will get a reference number and can watch its status change. Or write to <a href="mailto:hello@tuathremit.example?subject=Scam%20report%20in%20my%20language">hello@tuathremit.example</a> (an invented address for this project).</p>
+<p class="small">Staff and board: the full evidence is in the <a href="app.html">decision view</a>.</p>
+
+<footer>Fictitious firm. Synthetic data made by generate.py (seed 20261208). Numbers read from <a href="summary.json">summary.json</a>.
+Non-English text on this page was written by the author and has not yet been checked by a native speaker.</footer>
+</div>
+<script src="assets/summary.js"></script>
+<script src="assets/i18n.js"></script>
+<script>
+const S = window.SUMMARY, I = window.I18N;
+const hf = S.hidden_figure, m = S.mechanism;
+document.getElementById("c1").innerHTML = `In the last 12 months, about <b>1 in ${Math.round(1 / m.misread_rate)}</b> scam and fraud reports that we read through machine translation
+  (${Math.round(m.misread_rate * 1000) / 10}% of ${m.n_mt.toLocaleString("en-IE")}) were first filed under the wrong problem, such as "transfer delay".`;
+document.getElementById("c1s").innerHTML = `<b>Source</b> file: summary.json → mechanism.misread_rate, from ${m.file}<br><b>Filter:</b> ${m.filter}; misread_case_type = 1. Period: ${S.period}.`;
+const nat = hf.by_group["Other language, native speaker"].median, mt = hf.by_group["Other language, machine translated"].median;
+document.getElementById("c2").innerHTML = `When a person who speaks your language read your scam report, the money was frozen in a median of <b>${Math.round(nat)} minutes</b>.
+  Through machine translation it was <b>${Math.round(mt)} minutes</b>.`;
+document.getElementById("c2s").innerHTML = `<b>Source</b> file: summary.json → hidden_figure.by_group, from ${hf.file}<br><b>Filter:</b> ${hf.filter}. Clock: ${S.clock}.`;
+let lang = "en";
+function paint() {
+  document.getElementById("lp_h1").textContent = I[lang].lp_h1;
+  document.getElementById("lp_h1").setAttribute("lang", lang === "tl" ? "fil" : lang);
+  document.getElementById("lp_cta").textContent = I[lang].lp_cta;
+  document.getElementById("lp_note").textContent = lang === "en" ? "" : "The rest of this page is in English for now.";
+  document.querySelectorAll("#lp_langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+}
+document.getElementById("lp_langs").innerHTML = Object.keys(I).map(k => `<button type="button" data-l="${k}">${I[k].name}</button>`).join("");
+document.querySelectorAll("#lp_langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; paint(); });
+paint();
+</script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision view: who reads a scam report in Tagalog? | Tuath Remit (fictitious)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="banner"><div class="wrap"><strong>Tuath Remit is a fictitious firm. All data here is synthetic</strong>, made by
+<code>generate.py</code> (seed 20261208). Every number on this page is read from <code>summary.json</code>
+(loaded as <code>assets/summary.js</code>), computed once from all 80,000 rows. A person makes the final decision.</div></div>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">Tuath Remit · Financial Crime</div>
+  <h1>Should a person who speaks the language read scam reports that the translation engine is unsure about?</h1>
+  <p class="lead">Decision view for the <b>Head of Financial Crime</b> and the board. Period: <span data-s="period"></span>.</p>
+  <nav class="toc">
+    <a href="#answer">The answer</a><a href="#hidden">Hidden figure</a><a href="#why">Why it happens</a>
+    <a href="#line">Where to draw the line</a><a href="#cost">People and cost</a><a href="#more">Other findings</a>
+    <a href="#reverse">What would change my mind</a><a href="#voice">Raise a concern</a><a href="#limits">Limits</a>
+  </nav>
+</header>
+
+<section id="answer">
+  <div class="card answer">
+    <h3 style="margin-top:0">Recommendation: approve, with night cover</h3>
+    <p id="answerText"></p>
+    <div class="source" id="answerSrc"></div>
+  </div>
+  <div class="grid3" id="tiles"></div>
+</section>
+
+<section>
+  <h2>How a Tagalog scam report travels today</h2>
+  <p>A short example, based on the fictitious record (<a href="record/customer_messages.md">CM-01</a>, <a href="record/shift_notes.md">SN-01</a>).</p>
+  <div class="flow" aria-label="Today's path">
+    <div class="box">Care worker writes at 02:15:<br><i lang="fil">"Na-scam po ako… Pakihinto po agad ang pera."</i></div><div class="arrow">→</div>
+    <div class="box bad">Machine translation, low confidence. Read as "transfer delay".</div><div class="arrow">→</div>
+    <div class="box bad">Sits in the wrong queue. Customer writes 3 more times.</div><div class="arrow">→</div>
+    <div class="box bad">Found in the morning. Money already paid out.</div>
+  </div>
+  <p style="margin-top:14px"><b>With the change:</b></p>
+  <div class="flow" aria-label="Proposed path">
+    <div class="box">Same message at 02:15</div><div class="arrow">→</div>
+    <div class="box good" id="flowConf">Engine confidence below the line, so no machine-only reading</div><div class="arrow">→</div>
+    <div class="box good">Tagalog speaker on shift, or on call at night, reads it</div><div class="arrow">→</div>
+    <div class="box good">Filed as a scam. Freeze started.</div>
+  </div>
+</section>
+
+<section id="hidden">
+  <h2>The hidden figure: how long until the money is frozen?</h2>
+  <p>Today the dashboard shows one number for everyone: a median of <b data-s="hidden_figure.overall_median"></b> minutes
+  (<a href="record/firm_statements.md">FS-4</a>). It hides the split below. <b>Who it is hidden from:</b> customers who write in other
+  languages, who are told "under an hour" (<a href="record/firm_statements.md">FS-2</a>), and the agents, who only see their team's median.</p>
+  <div class="legend">
+    <span style="--c:var(--en)">English</span><span style="--c:var(--mt)">Other language, machine translated</span>
+    <span style="--c:var(--nat)">Other language, read by a native speaker</span></div>
+  <div class="chart" id="hfChart"></div>
+  <details style="margin-top:10px"><summary>Show as a table</summary><div id="hfTable"></div></details>
+  <div class="source" id="hfSrc"></div>
+  <p class="small">The clock runs from the moment the report arrives to the moment the freeze is logged. Night is 00:00 to 07:59, Irish time.
+  Medians are used because a few very long cases pull the average up.</p>
+</section>
+
+<section id="why">
+  <h2>Why it happens: misread case types</h2>
+  <p id="whyText"></p>
+  <figure><img src="figures/fig6_mechanism.png" alt="Bar chart: misread machine-translated reports take a median of about 305 minutes to freeze, overrides about 76, correctly read about 50.">
+  <figcaption>File and filter are printed under the chart. Source table: <code>analysis/outputs/F2_mechanism.csv</code>.</figcaption></figure>
+</section>
+
+<section id="line">
+  <h2>Where to draw the line</h2>
+  <p>The translation engine already gives every non-English message a confidence score from 0 to 1. Below about 0.75, misreads climb fast.
+  Move the slider to see what each line would mean.</p>
+  <figure><img src="figures/fig2_threshold.png" alt="Misread rate by confidence band: 80% below 0.55, 10% at 0.70-0.75, 5% or less above 0.75."></figure>
+  <label for="thr"><b>Line: <span id="thrVal"></span></b> (reports below this go to a native speaker)</label>
+  <input type="range" id="thr" class="slider" min="0" max="6" step="1" value="3">
+  <div class="grid3" id="thrTiles"></div>
+  <div class="source" id="thrSrc"></div>
+</section>
+
+<section id="cost">
+  <h2>People and cost</h2>
+  <p>A faster freeze only matters beside what it costs in agents, shifts and workload.</p>
+  <div id="staffTable"></div>
+  <h3>Reports below the line, per week, by shift and language</h3>
+  <div id="costTable"></div>
+  <div class="card warnbox"><b>Privacy:</b> <span data-s="staffing.privacy_rule"></span> That is why this page shows no speed for "the Tagalog speaker on nights": on most nights that is one person.</div>
+  <div class="source" id="costSrc"></div>
+</section>
+
+<section id="more">
+  <h2>Other findings from the full file</h2>
+  <p><span class="pill planted">planted</span> = a rule I wrote into the generator came back out. <span class="pill emergent">emergent</span> = came from rules acting together; no single line of <a href="planted.md">planted.md</a> says it.</p>
+
+  <h3>Agents who doubt the machine look slower, and doubt less when busy <span class="pill emergent">emergent</span></h3>
+  <p id="ovText"></p>
+  <figure><img src="figures/fig3_override.png" alt="Left: overridden reports take longer to freeze. Right: override rate falls from 21% to 7% as the queue grows."></figure>
+
+  <h3>The total that misleads: money saved by language <span class="pill emergent">emergent</span></h3>
+  <p id="moneyText"></p>
+  <figure><img src="figures/fig4_money_by_corridor.png" alt="Share of reports frozen before payout, overall and by corridor."></figure>
+
+  <h3>A rare event only the full file shows: Yoruba at night <span class="pill emergent">emergent</span></h3>
+  <p id="yoText"></p>
+  <div id="langTable"></div>
+
+  <h3>Getting slower as the firm grows <span class="pill planted">planted</span></h3>
+  <p id="trendText"></p>
+  <figure><img src="figures/fig5_trend.png" alt="Monthly median freeze time rises for all groups over the year."></figure>
+</section>
+
+<section id="reverse">
+  <h2>What would change my mind</h2>
+  <p>If reports read by a native speaker are <b>no faster</b> than machine-translated ones once the queue is held equal, the change is not worth its cost.
+  Here is that test, in every shift and queue size:</p>
+  <div id="revTable"></div>
+  <div class="source" id="revSrc"></div>
+</section>
+
+<section id="voice">
+  <h2>Raise a concern: the voice route</h2>
+  <div class="card warnbox small"><b>Simulated.</b> Concerns are stored only in this browser. Steps move on their own about every 20 seconds so you can see the status change,
+  or a staff member can move them in the staff view.</div>
+  <p><b>Who reads it:</b> a person who speaks the customer's language reads the original words first. The concern is <b>never</b> passed through the same
+  machine translation this decision is about. If none is on shift, the status says so honestly. <b>Who else sees it:</b> the Financial Crime team, because they own the freeze and
+  are accountable for it; and the language lead, because they are the first reader. The agent who handled the original report does not judge the concern about their own case.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" id="tabC">Customer view</button>
+    <button type="button" role="tab" aria-selected="false" id="tabS">Financial Crime and language lead view</button>
+  </div>
+  <div class="card" id="paneC"></div>
+  <div class="card" id="paneS" hidden></div>
+</section>
+
+<section id="limits">
+  <h2>What this data cannot tell you</h2>
+  <ul>
+    <li>This is a <b>synthetic world</b>. It shows what follows from my rules in <a href="planted.md">planted.md</a>, not that real agents trust translations too much.</li>
+    <li>Before acting, check in real data: the real misread rate by language and confidence score, how long real native-speaker reviews take, and real payout times by corridor.</li>
+    <li>It cannot tell you how customers <b>feel</b> when they are misunderstood, or how many never report a scam at all.</li>
+    <li>The people who receive the money abroad (family in Manila, Lagos, São Paulo, Kerala) have no voice in this record.</li>
+    <li>The 30 minutes of native-speaker time per report is my assumption, not a measured number.</li>
+  </ul>
+</section>
+
+<footer>
+  Fictitious firm, synthetic data. Files: <a href="summary.json">summary.json</a> · <a href="planted.md">planted.md</a> ·
+  <a href="data/data_card.md">data card</a> · <a href="analysis/analysis.py">analysis.py</a> · <a href="generate.py">generate.py</a> ·
+  <a href="record/README.md">fictitious record</a> · <a href="index.html">landing page</a>.<br>
+  Real sources used: FCA Final Notice to Starling Bank Limited, 27 September 2024 (published case only); anchors in the data card.
+</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script src="assets/summary.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/voice.js"></script>
+<script>
+const S = window.SUMMARY;
+const get = (p) => p.split(".").reduce((o, k) => o && o[k], S);
+document.querySelectorAll("[data-s]").forEach(el => el.textContent = get(el.dataset.s));
+const G = ["English", "Other language, machine translated", "Other language, native speaker"];
+const GC = { [G[0]]: "var(--en)", [G[1]]: "var(--mt)", [G[2]]: "var(--nat)" };
+const SH = ["day", "evening", "night"];
+const SHL = { day: "Day 08:00–16:00", evening: "Evening 16:00–24:00", night: "Night 00:00–08:00" };
+const r0 = (x) => Math.round(x).toLocaleString("en-IE");
+const pct = (x) => Math.round(x * 100) + "%";
+const src = (o) => `<b>Source</b> file: ${o.file}<br><b>Filter:</b> ${o.filter}`;
+const hf = S.hidden_figure, c = S.cost, th = S.threshold_finding, ov = S.override_finding, mf = S.money_finding, re = S.rare_event, wi = S.what_if;
+const opt75 = S.threshold_options.find(o => o.threshold === S.threshold);
+
+// answer
+document.getElementById("answerText").innerHTML =
+  `From 1 February 2027, scam and fraud reports in <b>Tagalog, Hindi, Portuguese and Yoruba</b> with a translation confidence below <b>${S.threshold}</b>
+  go straight to an agent who speaks the language, on <b>all three shifts</b>. That is about <b>${c.reports_per_week} reports a week</b>
+  (${pct(c.share_of_all_scam_fraud)} of all scam and fraud reports) and about <b>${c.native_hours_per_week} native-speaker hours a week</b>,
+  of which ${opt75.night_reports_per_week} reports fall at night and need on-call cover for Tagalog and Yoruba.
+  <b>Reverse it</b> if native-speaker handling is no faster once queue length is held equal. Today it is faster in
+  <b>${S.reversing_test.native_faster_in} of ${S.reversing_test.cells_total}</b> shift and queue groups.`;
+document.getElementById("answerSrc").innerHTML = src(c) + `<br>Native minutes per report: ${c.assumed_minutes_per_report} (assumption).`;
+const tiles = [
+  [hf.by_group[G[1]].median + " vs " + hf.by_group[G[2]].median + " min", "Median minutes to freeze: machine translated vs read by a native speaker (all shifts)"],
+  [pct(opt75.share_of_misreads_caught), `of misread machine-translated reports fall below the ${S.threshold} line and would be caught`],
+  [c.native_hours_per_week + " h", "native-speaker hours a week the change needs (about " + c.extra_native_hours_per_week + " h more than today)"]];
+document.getElementById("tiles").innerHTML = tiles.map(t => `<div class="stat"><div class="num">${t[0]}</div><div class="lab">${t[1]}</div></div>`).join("");
+document.getElementById("flowConf").textContent = `Engine confidence below ${S.threshold}, so no machine-only reading`;
+
+// hidden figure chart
+const max = Math.max(...G.flatMap(g => SH.map(s => hf.by_group_shift[g][s].median)));
+const tip = document.getElementById("tip");
+document.getElementById("hfChart").innerHTML = SH.map(s => `<div class="col"><div class="bars">${G.map(g => {
+  const v = hf.by_group_shift[g][s]; const h = v.median / max * 190;
+  return `<div class="bar" tabindex="0" style="height:${h}px;background:${GC[g]}" data-tip="${g}, ${SHL[s]}: median ${v.median} min (n = ${r0(v.n)})"><span class="v">${Math.round(v.median)}</span></div>`;
+}).join("")}</div><div class="xl">${SHL[s]}</div></div>`).join("");
+document.querySelectorAll(".bar").forEach(b => {
+  const show = (e) => { tip.textContent = b.dataset.tip; tip.style.display = "block";
+    const r = b.getBoundingClientRect(); tip.style.left = Math.min(r.left, innerWidth - 270) + "px"; tip.style.top = (r.top - 44) + "px"; };
+  b.addEventListener("mouseenter", show); b.addEventListener("focus", show);
+  b.addEventListener("mouseleave", () => tip.style.display = "none"); b.addEventListener("blur", () => tip.style.display = "none");
+});
+document.getElementById("hfTable").innerHTML = `<table><thead><tr><th>Group</th>${SH.map(s => `<th class="n">${SHL[s]}</th>`).join("")}<th class="n">All shifts</th></tr></thead><tbody>${
+  G.map(g => `<tr><td>${g}</td>${SH.map(s => `<td class="n">${hf.by_group_shift[g][s].median} <span class="small">(n=${r0(hf.by_group_shift[g][s].n)})</span></td>`).join("")}
+  <td class="n">${hf.by_group[g].median} <span class="small">(n=${r0(hf.by_group[g].n)})</span></td></tr>`).join("")}</tbody></table>`;
+document.getElementById("hfSrc").innerHTML = src(hf) + `<br><b>Rows:</b> ${r0(hf.rows)} of 80,000 · <b>Checked:</b> recomputed from raw rows without pandas in analysis/independent_check.py (all 9 match).`;
+
+// why
+const mk = S.mechanism.kinds;
+document.getElementById("whyText").innerHTML =
+  `Of ${r0(S.mechanism.n_mt)} machine-translated scam and fraud reports, <b>${pct(S.mechanism.misread_rate)}</b> were first filed as the wrong case type,
+  usually "transfer status" or "fees". A misread report waits in the wrong queue: median <b>${mk["misread case type"].median} minutes</b> to freeze,
+  against ${mk["read correctly"].median} when read correctly. Misreads are about 1 in 8 reports, but they cause <b>${pct(mk["misread case type"].share_of_extra)}</b>
+  of the extra minutes. This is the mechanism behind my hunch: trusting the translation does not make the agent slower to act; it makes the agent act on the <i>wrong</i> case.`;
+
+// threshold slider
+const thr = document.getElementById("thr");
+function paintThr() {
+  const o = S.threshold_options[+thr.value];
+  document.getElementById("thrVal").textContent = o.threshold.toFixed(2) + (o.threshold === S.threshold ? " (recommended)" : "");
+  document.getElementById("thrTiles").innerHTML = [
+    [o.reports_per_week, "reports a week go to a native speaker"],
+    [o.native_hours_per_week + " h", "native-speaker hours a week (" + o.night_reports_per_week + " reports at night)"],
+    [pct(o.share_of_misreads_caught), "of today's misreads fall below this line"]].map(t => `<div class="stat"><div class="num">${t[0]}</div><div class="lab">${t[1]}</div></div>`).join("");
+}
+thr.addEventListener("input", paintThr); paintThr();
+document.getElementById("thrSrc").innerHTML = src(th) + `<br>Reports per week: scam and fraud, language ≠ en, mt_confidence below the line, ÷ 52.1 weeks. Table: analysis/outputs/threshold_options.csv`;
+
+// staffing and cost
+const st = S.staffing;
+document.getElementById("staffTable").innerHTML = `<table><thead><tr><th>Shift</th><th class="n">Agents rostered</th><th class="n">Usually present</th>
+  <th class="n">Contacts per agent per shift</th><th class="n">Usual queue</th><th class="n hide-sm">Shifts with no Tagalog speaker</th><th class="n hide-sm">No Yoruba speaker</th></tr></thead><tbody>${
+  SH.map(s => `<tr><td>${SHL[s]}</td><td class="n">${st.agents_rostered[s]}</td><td class="n">${st.median_agents_present[s]}</td><td class="n">${st.contacts_per_agent_shift[s]}</td>
+  <td class="n">${st.median_queue[s]}</td><td class="n hide-sm">${pct(re.share_of_shifts_with_no_speaker.Tagalog[s])}</td><td class="n hide-sm">${pct(re.share_of_shifts_with_no_speaker.Yoruba[s])}</td></tr>`).join("")}</tbody></table>
+  <p class="small">Source: data/agents.csv and data/shifts.csv (365 days × 3 shifts). Agent groups shown here are whole shifts, never fewer than 3 people.</p>`;
+const L = ["Tagalog", "Hindi", "Portuguese", "Yoruba"];
+document.getElementById("costTable").innerHTML = `<table><thead><tr><th>Shift</th>${L.map(l => `<th class="n">${l}</th>`).join("")}<th class="n">Hours a week</th></tr></thead><tbody>${
+  SH.map(s => { const row = c.per_week_by_shift_language[s]; const tot = L.reduce((a, l) => a + row[l], 0);
+    return `<tr><td>${SHL[s]}</td>${L.map(l => `<td class="n">${row[l]}</td>`).join("")}<td class="n">${(tot * c.assumed_minutes_per_report / 60).toFixed(1)}</td></tr>`; }).join("")}</tbody></table>`;
+document.getElementById("costSrc").innerHTML = src(c);
+
+// other findings
+const om = ov.median;
+document.getElementById("ovText").innerHTML =
+  `When an agent doubts the translation and asks a native speaker, the report is read correctly, but the freeze takes longer: day ${om.day.asked_native} vs ${om.day.kept_machine} minutes,
+  night ${om.night.asked_native} vs ${om.night.kept_machine} (misreads removed). At night, if no speaker of that language is on shift, the report waits for the morning.
+  So the dashboard makes careful agents look slow. And agents doubt less when the queue is long: ${pct(ov.override_rate_by_queue["0-8"])} pass reports on when the queue is 0–8,
+  only ${pct(ov.override_rate_by_queue["17+"])} when it is 17 or more. This is automation bias under workload. My change takes the choice away from a tired agent: the score decides.`;
+document.getElementById("moneyText").innerHTML =
+  `All corridors together, ${pct(mf.total_saved_rate[G[0]])} of English reports were frozen before payout, against ${pct(mf.total_saved_rate[G[1]])} for machine-translated ones:
+  a gap of ${Math.round(mf.raw_gap_english_vs_mt * 100)} points. But most English reports come from Nigeria and India, where payout is slow, and most non-English ones from Brazil
+  and the Philippines, where money leaves within an hour. Inside each corridor the gap is about <b>${Math.round(mf.within_corridor_gap_english_vs_mt * 100)} points</b>.
+  The total overstates what translation alone costs, and it shows where minutes matter most: Brazil and the Philippines.`;
+document.getElementById("yoText").innerHTML =
+  `Only ${re.n} reports in the whole year (${(re.share_of_all_rows * 100).toFixed(2)}% of all rows) were Yoruba scam reports at night. Their median freeze time was
+  <b>${Math.round(re.median)} minutes</b> (over ${Math.floor(re.median / 60)} hours), against ${Math.round(re.median_yo_day)} in the day. No Yoruba speaker works nights, and the engine is least sure of Yoruba.
+  A monthly sample would almost never show this.`;
+document.getElementById("langTable").innerHTML = `<table><thead><tr><th>Language</th>${SH.map(s => `<th class="n">${SHL[s]}</th>`).join("")}</tr></thead><tbody>${
+  Object.entries(re.by_language_shift).map(([l, v]) => `<tr><td>${l}</td>${SH.map(s => `<td class="n">${Math.round(v[s].median)} <span class="small">(n=${v[s].n})</span></td>`).join("")}</tr>`).join("")}</tbody></table>
+  <p class="small">Median minutes to freeze, scam and fraud reports, all routes. Source: analysis/outputs/F6_language_by_shift.csv</p>`;
+const mm = S.trend.monthly_median; const mk2 = Object.keys(mm);
+document.getElementById("trendText").innerHTML =
+  `Contacts grew from ${r0(S.trend.contacts_first_month)} in December 2025 to ${r0(S.trend.contacts_last_month)} in November 2026, with the same staff.
+  The English median rose from ${mm[mk2[0]].English} to ${mm[mk2[mk2.length - 1]].English} minutes. Like Starling Bank's controls in the FCA notice, capacity did not keep pace with growth.`;
+
+// reversing test
+const rv = S.reversing_test;
+document.getElementById("revTable").innerHTML = `<div style="overflow-x:auto"><table><thead><tr><th>Shift</th><th>Queue when it arrived</th><th class="n">Machine translated</th>
+  <th class="n">Native speaker</th><th class="n">Difference</th></tr></thead><tbody>${rv.cells.map(x => `<tr><td>${x.shift}</td><td>${x.queue}</td>
+  <td class="n">${x.machine} <span class="small">(n=${x.n_machine})</span></td><td class="n">${x.native} <span class="small">(n=${x.n_native})</span></td>
+  <td class="n">${(x.native - x.machine).toFixed(1)}</td></tr>`).join("")}</tbody></table></div>
+  <p><b>Result:</b> native-speaker reports were faster in <b>${rv.native_faster_in} of ${rv.cells_total}</b> groups, so the reversing finding is <b>not</b> present today.
+  I will re-run this test every month after the change (board memo, action 2).</p>`;
+document.getElementById("revSrc").innerHTML = src(rv);
+
+// voice route
+ConcernRoute.mount(document.getElementById("paneC"), "tl");
+ConcernRoute.mountStaff(document.getElementById("paneS"));
+const tabC = document.getElementById("tabC"), tabS = document.getElementById("tabS");
+tabC.onclick = () => { tabC.setAttribute("aria-selected", true); tabS.setAttribute("aria-selected", false); paneC.hidden = false; paneS.hidden = true; };
+tabS.onclick = () => { tabS.setAttribute("aria-selected", true); tabC.setAttribute("aria-selected", false); paneS.hidden = false; paneC.hidden = true; };
+</script>
+</body>
+</html>
