@@ -1,0 +1,20 @@
+contact_id,created_at,language,shift,final_case_type,translation_route,minutes_to_freeze
+TR-000017,2025-12-01 04:01:32,tl,night,scam_report,machine_translation,57.1
+TR-000174,2025-12-02 06:01:54,tl,night,scam_report,machine_translation,238.8
+TR-000355,2025-12-03 05:41:05,tl,night,unauthorised_payment,native_speaker,59.0
+TR-000689,2025-12-05 01:05:52,tl,night,scam_report,native_speaker,88.1
+TR-000691,2025-12-05 01:15:12,tl,night,unauthorised_payment,machine_translation,86.6
+TR-000721,2025-12-05 07:57:42,tl,night,scam_report,native_speaker,242.1
+TR-001098,2025-12-07 00:30:39,tl,night,scam_report,machine_translation,170.9
+TR-001123,2025-12-07 06:54:28,tl,night,scam_report,machine_translation,76.8
+TR-001126,2025-12-07 07:16:55,tl,night,scam_report,machine_translation,116.7
+TR-001452,2025-12-09 00:09:35,tl,night,scam_report,machine_translation,67.6
+TR-001455,2025-12-09 01:06:01,tl,night,scam_report,machine_translation,402.4
+TR-001459,2025-12-09 02:05:39,tl,night,scam_report,machine_translation,246.4
+TR-001475,2025-12-09 07:13:29,tl,night,scam_report,machine_translation,416.8
+TR-001638,2025-12-10 01:40:05,tl,night,scam_report,native_speaker,89.0
+TR-002046,2025-12-12 07:12:36,tl,night,unauthorised_payment,native_speaker,103.7
+TR-002229,2025-12-13 06:27:02,tl,night,unauthorised_payment,machine_translation,95.4
+TR-002240,2025-12-13 07:57:48,tl,night,scam_report,native_speaker,115.9
+TR-002403,2025-12-14 00:48:05,tl,night,unauthorised_payment,machine_translation,170.9
+TR-002407,2025-12-14 02:31:22,tl,night,scam_report,machine_translation,74.8

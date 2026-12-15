@@ -1,0 +1,11 @@
+group                                  shift        n  raw median  summary  match
+English                                day       1767        41.8     41.8  YES
+English                                evening   2494        44.3     44.3  YES
+English                                night      783       109.0    109.0  YES
+Other language, machine translated     day       1439        51.4     51.4  YES
+Other language, machine translated     evening   1903        54.8     54.8  YES
+Other language, machine translated     night      720       126.6    126.6  YES
+Other language, native speaker         day        731        39.1     39.1  YES
+Other language, native speaker         evening    998        42.8     42.8  YES
+Other language, native speaker         night      333        98.8     98.8  YES
+ALL MATCH

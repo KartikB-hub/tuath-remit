@@ -1,0 +1,660 @@
+{
+  "firm": "Tuath Remit (FICTITIOUS)",
+  "data": "SYNTHETIC: data/support_contacts.csv made by generate.py, seed 20261208",
+  "period": "1 Dec 2025 to 30 Nov 2026",
+  "clock": "minutes from report arriving (created_at) to funds freeze logged",
+  "shifts": "day 08:00-15:59, evening 16:00-23:59, night 00:00-07:59 (Irish time)",
+  "threshold": 0.75,
+  "preparation": [
+    {
+      "step": "Load full main table",
+      "filter": "none",
+      "rows": 80000
+    },
+    {
+      "step": "Keep scam and fraud reports",
+      "filter": "final_case_type in (scam_report, unauthorised_payment)",
+      "rows": 11168
+    },
+    {
+      "step": "For money saved only: drop reports where money had already left when reported",
+      "filter": "funds_status != paid_out_before_report",
+      "rows": 7286
+    }
+  ],
+  "counts_group_by_shift": {
+    "English": {
+      "day": 1767,
+      "evening": 2494,
+      "night": 783
+    },
+    "Other language, machine translated": {
+      "day": 1439,
+      "evening": 1903,
+      "night": 720
+    },
+    "Other language, native speaker": {
+      "day": 731,
+      "evening": 998,
+      "night": 333
+    }
+  },
+  "counts_language": {
+    "English": 5044,
+    "Portuguese": 2739,
+    "Tagalog": 1768,
+    "Hindi": 1309,
+    "Yoruba": 308
+  },
+  "hidden_figure": {
+    "title": "Median minutes from scam report to funds frozen",
+    "file": "data/support_contacts.csv",
+    "filter": "final_case_type in (scam_report, unauthorised_payment); group by language/translation_route and shift",
+    "rows": 11168,
+    "by_group": {
+      "English": {
+        "median": 46.5,
+        "mean": 66.4,
+        "n": 5044
+      },
+      "Other language, machine translated": {
+        "median": 58.6,
+        "mean": 118.4,
+        "n": 4062
+      },
+      "Other language, native speaker": {
+        "median": 44.6,
+        "mean": 63.6,
+        "n": 2062
+      }
+    },
+    "by_group_shift": {
+      "English": {
+        "day": {
+          "median": 41.8,
+          "n": 1767
+        },
+        "evening": {
+          "median": 44.3,
+          "n": 2494
+        },
+        "night": {
+          "median": 109.0,
+          "n": 783
+        }
+      },
+      "Other language, machine translated": {
+        "day": {
+          "median": 51.4,
+          "n": 1439
+        },
+        "evening": {
+          "median": 54.8,
+          "n": 1903
+        },
+        "night": {
+          "median": 126.6,
+          "n": 720
+        }
+      },
+      "Other language, native speaker": {
+        "day": {
+          "median": 39.1,
+          "n": 731
+        },
+        "evening": {
+          "median": 42.8,
+          "n": 998
+        },
+        "night": {
+          "median": 98.8,
+          "n": 333
+        }
+      }
+    },
+    "overall_median": 50.1
+  },
+  "mechanism": {
+    "file": "data/support_contacts.csv",
+    "filter": "scam and fraud reports, translation_route = machine_translation; extra minutes measured against the English mean",
+    "misread_rate": 0.125,
+    "n_mt": 4062,
+    "kinds": {
+      "agent override": {
+        "n": 554,
+        "median": 76.3,
+        "share_of_extra": 0.247
+      },
+      "misread case type": {
+        "n": 506,
+        "median": 305.1,
+        "share_of_extra": 0.746
+      },
+      "read correctly": {
+        "n": 3002,
+        "median": 50.5,
+        "share_of_extra": 0.007
+      }
+    },
+    "english_mean": 66.4
+  },
+  "threshold_finding": {
+    "file": "data/support_contacts.csv",
+    "filter": "scam and fraud, machine_translation, agent_override = 0; mt_confidence bands",
+    "bands": [
+      {
+        "band": "[0.0, 0.55)",
+        "n": 115,
+        "misread_rate": 0.8
+      },
+      {
+        "band": "[0.55, 0.6)",
+        "n": 140,
+        "misread_rate": 0.714
+      },
+      {
+        "band": "[0.6, 0.65)",
+        "n": 249,
+        "misread_rate": 0.357
+      },
+      {
+        "band": "[0.65, 0.7)",
+        "n": 382,
+        "misread_rate": 0.212
+      },
+      {
+        "band": "[0.7, 0.75)",
+        "n": 638,
+        "misread_rate": 0.103
+      },
+      {
+        "band": "[0.75, 0.8)",
+        "n": 715,
+        "misread_rate": 0.046
+      },
+      {
+        "band": "[0.8, 0.85)",
+        "n": 653,
+        "misread_rate": 0.017
+      },
+      {
+        "band": "[0.85, 1.0)",
+        "n": 600,
+        "misread_rate": 0.03
+      }
+    ],
+    "misread_below": 0.281,
+    "n_below": 1524,
+    "misread_above": 0.032,
+    "n_above": 1968
+  },
+  "override_finding": {
+    "file": "data/support_contacts.csv",
+    "filter": "scam and fraud, machine_translation, misread_case_type = 0; split by agent_override and shift",
+    "median": {
+      "day": {
+        "kept_machine": 43.8,
+        "asked_native": 75.6,
+        "n_asked": 247
+      },
+      "evening": {
+        "kept_machine": 48.2,
+        "asked_native": 70.3,
+        "n_asked": 238
+      },
+      "night": {
+        "kept_machine": 108.6,
+        "asked_native": 161.0,
+        "n_asked": 69
+      }
+    },
+    "override_rate_by_shift": {
+      "day": 0.176,
+      "evening": 0.13,
+      "night": 0.097
+    },
+    "override_rate_by_queue": {
+      "0-8": 0.21,
+      "9-12": 0.151,
+      "13-16": 0.108,
+      "17+": 0.07
+    }
+  },
+  "money_finding": {
+    "file": "data/support_contacts.csv",
+    "filter": "scam and fraud, funds_status != paid_out_before_report; saved = funds_status == frozen_in_time",
+    "rows": 7286,
+    "total_saved_rate": {
+      "English": 0.748,
+      "Other language, machine translated": 0.513,
+      "Other language, native speaker": 0.543
+    },
+    "by_corridor": {
+      "BR": {
+        "English": {
+          "rate": 0.447,
+          "n": 472
+        },
+        "Other language, machine translated": {
+          "rate": 0.373,
+          "n": 984
+        },
+        "Other language, native speaker": {
+          "rate": 0.424,
+          "n": 795
+        }
+      },
+      "PH": {
+        "English": {
+          "rate": 0.521,
+          "n": 799
+        },
+        "Other language, machine translated": {
+          "rate": 0.461,
+          "n": 880
+        },
+        "Other language, native speaker": {
+          "rate": 0.539,
+          "n": 258
+        }
+      },
+      "IN": {
+        "English": {
+          "rate": 0.866,
+          "n": 986
+        },
+        "Other language, machine translated": {
+          "rate": 0.779,
+          "n": 580
+        },
+        "Other language, native speaker": {
+          "rate": 0.852,
+          "n": 277
+        }
+      },
+      "NG": {
+        "English": {
+          "rate": 0.947,
+          "n": 1047
+        },
+        "Other language, machine translated": {
+          "rate": 0.665,
+          "n": 185
+        },
+        "Other language, native speaker": {
+          "rate": 1.0,
+          "n": 23
+        }
+      }
+    },
+    "corridor_mix": {
+      "English": {
+        "BR": 0.143,
+        "IN": 0.298,
+        "NG": 0.317,
+        "PH": 0.242
+      },
+      "Other language, machine translated": {
+        "BR": 0.374,
+        "IN": 0.221,
+        "NG": 0.07,
+        "PH": 0.335
+      },
+      "Other language, native speaker": {
+        "BR": 0.588,
+        "IN": 0.205,
+        "NG": 0.017,
+        "PH": 0.191
+      }
+    },
+    "raw_gap_english_vs_mt": 0.235,
+    "within_corridor_gap_english_vs_mt": 0.083
+  },
+  "rare_event": {
+    "file": "data/support_contacts.csv + data/shifts.csv",
+    "filter": "scam and fraud, language = yo, shift = night",
+    "n": 49,
+    "share_of_all_rows": 0.00061,
+    "median": 392.1,
+    "median_yo_day": 70.4,
+    "by_language_shift": {
+      "Portuguese": {
+        "day": {
+          "median": 42.9,
+          "n": 1035
+        },
+        "evening": {
+          "median": 48.2,
+          "n": 1312
+        },
+        "night": {
+          "median": 114.9,
+          "n": 392
+        }
+      },
+      "Hindi": {
+        "day": {
+          "median": 48.1,
+          "n": 463
+        },
+        "evening": {
+          "median": 50.7,
+          "n": 667
+        },
+        "night": {
+          "median": 112.6,
+          "n": 179
+        }
+      },
+      "Tagalog": {
+        "day": {
+          "median": 50.5,
+          "n": 560
+        },
+        "evening": {
+          "median": 51.2,
+          "n": 775
+        },
+        "night": {
+          "median": 115.9,
+          "n": 433
+        }
+      },
+      "Yoruba": {
+        "day": {
+          "median": 70.4,
+          "n": 112
+        },
+        "evening": {
+          "median": 93.7,
+          "n": 147
+        },
+        "night": {
+          "median": 392.1,
+          "n": 49
+        }
+      }
+    },
+    "share_of_shifts_with_no_speaker": {
+      "Portuguese": {
+        "day": 0.005,
+        "evening": 0.003,
+        "night": 0.353
+      },
+      "Hindi": {
+        "day": 0.047,
+        "evening": 0.016,
+        "night": 0.326
+      },
+      "Tagalog": {
+        "day": 0.34,
+        "evening": 0.068,
+        "night": 0.348
+      },
+      "Yoruba": {
+        "day": 0.37,
+        "evening": 0.326,
+        "night": 1.0
+      }
+    }
+  },
+  "trend": {
+    "file": "data/support_contacts.csv",
+    "filter": "scam and fraud; median by month and group",
+    "monthly_median": {
+      "2025-12": {
+        "English": 41.0,
+        "Machine translated": 53.8,
+        "Native speaker": 43.0
+      },
+      "2026-01": {
+        "English": 41.8,
+        "Machine translated": 56.7,
+        "Native speaker": 42.9
+      },
+      "2026-02": {
+        "English": 46.0,
+        "Machine translated": 57.0,
+        "Native speaker": 39.8
+      },
+      "2026-03": {
+        "English": 44.2,
+        "Machine translated": 56.5,
+        "Native speaker": 42.1
+      },
+      "2026-04": {
+        "English": 45.9,
+        "Machine translated": 58.2,
+        "Native speaker": 38.9
+      },
+      "2026-05": {
+        "English": 45.8,
+        "Machine translated": 56.3,
+        "Native speaker": 44.8
+      },
+      "2026-06": {
+        "English": 46.8,
+        "Machine translated": 62.1,
+        "Native speaker": 46.3
+      },
+      "2026-07": {
+        "English": 49.0,
+        "Machine translated": 56.5,
+        "Native speaker": 46.1
+      },
+      "2026-08": {
+        "English": 48.4,
+        "Machine translated": 62.3,
+        "Native speaker": 42.5
+      },
+      "2026-09": {
+        "English": 49.8,
+        "Machine translated": 59.4,
+        "Native speaker": 48.9
+      },
+      "2026-10": {
+        "English": 48.6,
+        "Machine translated": 63.7,
+        "Native speaker": 48.0
+      },
+      "2026-11": {
+        "English": 47.5,
+        "Machine translated": 58.4,
+        "Native speaker": 47.5
+      }
+    },
+    "contacts_first_month": 5848,
+    "contacts_last_month": 7380
+  },
+  "reversing_test": {
+    "file": "data/support_contacts.csv",
+    "filter": "scam and fraud, language != en; median by shift x queue band x route",
+    "cells": [
+      {
+        "shift": "day",
+        "queue": "0-8",
+        "machine": 39.4,
+        "native": 29.2,
+        "n_machine": 556,
+        "n_native": 307
+      },
+      {
+        "shift": "day",
+        "queue": "9-12",
+        "machine": 50.0,
+        "native": 40.8,
+        "n_machine": 460,
+        "n_native": 221
+      },
+      {
+        "shift": "day",
+        "queue": "13-16",
+        "machine": 61.8,
+        "native": 52.0,
+        "n_machine": 279,
+        "n_native": 133
+      },
+      {
+        "shift": "day",
+        "queue": "17+",
+        "machine": 74.2,
+        "native": 65.8,
+        "n_machine": 144,
+        "n_native": 70
+      },
+      {
+        "shift": "evening",
+        "queue": "0-8",
+        "machine": 37.0,
+        "native": 29.6,
+        "n_machine": 402,
+        "n_native": 225
+      },
+      {
+        "shift": "evening",
+        "queue": "9-12",
+        "machine": 48.2,
+        "native": 38.6,
+        "n_machine": 571,
+        "n_native": 280
+      },
+      {
+        "shift": "evening",
+        "queue": "13-16",
+        "machine": 58.3,
+        "native": 46.8,
+        "n_machine": 465,
+        "n_native": 253
+      },
+      {
+        "shift": "evening",
+        "queue": "17+",
+        "machine": 71.5,
+        "native": 60.6,
+        "n_machine": 465,
+        "n_native": 240
+      },
+      {
+        "shift": "night",
+        "queue": "0-8",
+        "machine": 61.8,
+        "native": 50.5,
+        "n_machine": 164,
+        "n_native": 79
+      },
+      {
+        "shift": "night",
+        "queue": "9-12",
+        "machine": 96.3,
+        "native": 84.7,
+        "n_machine": 143,
+        "n_native": 60
+      },
+      {
+        "shift": "night",
+        "queue": "13-16",
+        "machine": 119.0,
+        "native": 104.6,
+        "n_machine": 125,
+        "n_native": 66
+      },
+      {
+        "shift": "night",
+        "queue": "17+",
+        "machine": 199.1,
+        "native": 175.5,
+        "n_machine": 288,
+        "n_native": 128
+      }
+    ],
+    "native_faster_in": 12,
+    "cells_total": 12
+  },
+  "cost": {
+    "file": "data/support_contacts.csv",
+    "filter": "scam and fraud, language != en, mt_confidence < 0.75",
+    "reports_per_year": 2676,
+    "reports_per_week": 51.3,
+    "already_native_now": 782,
+    "assumed_minutes_per_report": 30,
+    "native_hours_per_week": 25.7,
+    "extra_native_hours_per_week": 18.2,
+    "per_week_by_shift_language": {
+      "day": {
+        "Hindi": 4.2,
+        "Portuguese": 4.9,
+        "Tagalog": 6.3,
+        "Yoruba": 2.1
+      },
+      "evening": {
+        "Hindi": 7.1,
+        "Portuguese": 5.8,
+        "Tagalog": 9.1,
+        "Yoruba": 2.8
+      },
+      "night": {
+        "Hindi": 1.7,
+        "Portuguese": 1.6,
+        "Tagalog": 4.8,
+        "Yoruba": 0.9
+      }
+    },
+    "share_of_all_scam_fraud": 0.24
+  },
+  "what_if": {
+    "label": "WHAT-IF ESTIMATE inside the synthetic world, not an observed result",
+    "method": "machine-translated reports below the line get the median freeze time of native-speaker reports in the same shift and queue band",
+    "reports": 1894,
+    "median_now": 68.0,
+    "median_whatif": 46.8,
+    "euro_saved_now": 1554732.0,
+    "euro_saved_whatif": 2136983.0,
+    "night_note": "at night the native median assumes a speaker is on shift or on call"
+  },
+  "staffing": {
+    "file": "data/agents.csv, data/shifts.csv",
+    "agents_rostered": {
+      "day": 16,
+      "evening": 18,
+      "night": 6
+    },
+    "median_agents_present": {
+      "day": 11.0,
+      "evening": 12.0,
+      "night": 4.0
+    },
+    "median_queue": {
+      "day": 10.0,
+      "evening": 12.0,
+      "night": 14.0
+    },
+    "contacts_per_agent_shift": {
+      "day": 7.2,
+      "evening": 9.2,
+      "night": 9.1
+    },
+    "privacy_rule": "No figure about fewer than 3 agents. Per-language speaker groups on a shift are 0-4 people, so no speed or queue figure is shown per speaker group or per agent."
+  },
+  "claims": {
+    "C1": {
+      "claim": "Our AI translation means every customer is understood the first time, in their own language.",
+      "source": "record/firm_statements.md#FS-1 (fictitious)",
+      "test": "share of machine-translated scam and fraud reports with misread_case_type = 1",
+      "result": 0.125,
+      "n": 4062,
+      "verdict": "Does not hold"
+    },
+    "C2": {
+      "claim": "We freeze scam reports in under an hour, for every customer.",
+      "source": "record/firm_statements.md#FS-2 (fictitious)",
+      "test": "median minutes_to_freeze for all scam and fraud reports, then by group and shift",
+      "overall_median": 50.1,
+      "verdict": "Holds on average; does not hold at night for any group"
+    },
+    "C3": {
+      "claim": "Most of the extra delay for non-English scam reports will come from misread case types, and native-speaker handling will be clearly faster than machine translation in every shift once you compare like with like.",
+      "source": "ai-log/claims_before_analysis.md (AI, 15 Dec 2026)",
+      "verdict": "Holds"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+step,filter,rows
+Load full main table,none,80000
+Keep scam and fraud reports,"final_case_type in (scam_report, unauthorised_payment)",11168
+For money saved only: drop reports where money had already left when reported,funds_status != paid_out_before_report,7286

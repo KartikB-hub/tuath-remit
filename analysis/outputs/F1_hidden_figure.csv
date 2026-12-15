@@ -1,0 +1,10 @@
+group,shift,count,median
+English,day,1767,41.8
+English,evening,2494,44.3
+English,night,783,109.0
+"Other language, machine translated",day,1439,51.4
+"Other language, machine translated",evening,1903,54.8
+"Other language, machine translated",night,720,126.6
+"Other language, native speaker",day,731,39.1
+"Other language, native speaker",evening,998,42.849999999999994
+"Other language, native speaker",night,333,98.8
