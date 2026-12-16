@@ -125,6 +125,6 @@ Screenshots: `report/screenshots/` (desktop and 390 px phone width).
 | Pages | Built `app.html`, `index.html`, concern route | Six tests (A7), phone-width check | Corrected one status display bug and a phone-width table overflow |
 | Translations | Wrote Tagalog, Portuguese, Hindi and Yoruba interface text | **Not checked by a native speaker** | Qualified: labelled as unchecked on both pages |
 | Drafts | Drafted appendix, report, memo, decision record | Read and edited by me | Edited. The Struggle entries were written by me without AI |
-| Closing audit | Drafted the hunch-against-findings part, with my lecturer's permission | Checked every number against summary.json | Qualified: what was hard and what I learned are written by me |
+| Closing audit, "How I decide" | Drafted the hunch-against-findings part of the audit and a draft of "How I decide", with my lecturer's permission | Checked every number against summary.json | Qualified: what was hard and what I learned are written by me |
 
 Full session links: `ai-log/sessions.md`.
