@@ -48,10 +48,3 @@ language. *Would have changed my mind:* nothing; the two-way split hid the main 
 *Criteria:* never make a night report slower than today. *What decided it:* F4: an override at night without a speaker
 waits for the morning (161 vs 109 minutes). *Would have changed my mind:* if night scam volume were too small to matter; it
 is about 9 reports a week below the line.
-
-## How I decide
-
-<OG TO WRITE, IN YOUR OWN WORDS: how you actually decided in this project — instinct, data, AI, other people (for
-example Victor's feedback) — and one bias you caught in yourself, with the moment it happened. Example of the kind of
-moment to describe: when you first wanted night shifts to be the villain (your hunch) and the data showed English reports
-were just as slow at night.>
