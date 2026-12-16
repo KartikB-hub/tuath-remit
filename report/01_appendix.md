@@ -11,7 +11,7 @@ In a synthetic world, "observed" means "what my rules produced", not what real p
 | Main table | `data/support_contacts.csv`, **synthetic**, 80,000 rows × 25 columns, 1 Dec 2025 to 30 Nov 2026 |
 | Other tables | `data/shifts.csv` (synthetic, 1,095 rows × 7), `data/agents.csv` (synthetic, 40 rows × 4) |
 | How to recreate | `python generate.py` (seed **20261208** fixed in the script). Python 3.13.18, pandas 3.0.5, numpy 2.5.3 |
-| Repository | `<REPOSITORY LINK>` |
+| Repository | https://github.com/KartikB-hub/tuath-remit |
 | Open data | **None.** The World Bank Remittance Prices Worldwide table in my proposal was dropped (decision D2) |
 | Data card | `data/data_card.md`: story, tables, base mixes, full data dictionary, anchors, generator tuning |
 | planted.md | `planted.md`: 15 planted rules (P1 to P15), committed **before** analysis (commit `72ab093`; first analysis commit `9db3513`) |

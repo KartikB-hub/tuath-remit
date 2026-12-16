@@ -3,7 +3,7 @@ Needs pandoc and Google Chrome. Run: python report/build_pdf.py"""
 import subprocess, pathlib
 from pypdf import PdfWriter
 R = pathlib.Path(__file__).resolve().parent
-parts = ["00_cover.md", "01_appendix.md", "02_analysis_report.md", "03_board_memo.md", "04_decision_record.md", "06_struggle_PLACEHOLDER.md"]
+parts = ["00_cover.md", "01_appendix.md", "02_analysis_report.md", "03_board_memo.md", "04_decision_record.md", "07_closing_audit_AI_DRAFT.md", "06_struggle_PLACEHOLDER.md"]
 out = R / "build"; out.mkdir(exist_ok=True)
 pdfs = []
 for p in parts:
@@ -14,6 +14,8 @@ for p in parts:
                     f"--print-to-pdf={pdf}", html.as_uri()], check=True, capture_output=True)
     pdfs.append(pdf)
 w = PdfWriter()
+sheet = R / "build_sheet.pdf"
+if sheet.exists(): w.append(str(sheet))
 for f in pdfs: w.append(str(f))
 w.write(str(R / "FinalProject_written_parts.pdf"))
 print("pages:", len(w.pages))

@@ -1,7 +1,7 @@
 # Part 4. Board memo
 
 **To:** The Board, Tuath Remit (fictitious firm) · **From:** Head of Financial Crime · **Date:** 17 December 2026
-**Evidence:** synthetic data, 80,000 contacts, 1 Dec 2025 to 30 Nov 2026 · Decision view: `<GITHUB.IO LINK>/app.html`
+**Evidence:** synthetic data, 80,000 contacts, 1 Dec 2025 to 30 Nov 2026 · Decision view: https://kartikb-hub.github.io/tuath-remit/app.html
 
 **Approve: from 1 February 2027, scam and fraud reports in Tagalog, Hindi, Portuguese and Yoruba with a translation confidence below 0.75 go straight to an agent who speaks the language, on all three shifts, with on-call night cover for Tagalog and Yoruba: about 51 reports and 26 native-speaker hours a week.**
 
