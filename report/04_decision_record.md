@@ -45,14 +45,6 @@ a night report slower than today. *What decided it:* F4: an override at night wi
 
 ## How I decide
 
-I mostly decided in three steps. I started from instinct: I asked for a less obvious topic and picked the translation
-question because the human story was clear to me. Then other people corrected me: Victor's feedback decided three things
-I would not have changed alone, keeping my first hunch, splitting the hidden figure three ways, and dropping the World
-Bank table. Last came the data: the 0.75 line, night cover and narrowing the team lead's request were settled by numbers
-I could point to. AI did most of the building, but I treated what it said as a claim to test: its prediction (C3) was
-tested and its two-way split rejected.
+In my case, there were three primary decisions: Firstly – from intuition: I asked for a more unusual topic and chose the translation question since the human angle was very clear for me. Secondly – when other people noticed my mistakes: Victor's comments defined three aspects that would not be changed by me independently: firstly, my first hunch was kept, secondly, I divided hidden figure into three parts and removed World Bank's table from the paper. Thirdly, all data questions such as 0.75 threshold, the night shift and narrow down of team lead's request were decided based on numbers. AI did most of the building (data, code and pages), but when I received predictions, I tested them: C3's prediction was confirmed and the two-way split was refused.
 
-**One bias I caught in myself.** My hunch blamed night shifts on translation. At first I looked only at the night bar
-for machine translation (127 minutes) and felt proved right. Then I saw English at night was 109 minutes: night is slow
-for everyone, mainly because only about four agents work it. That was confirmation bias: I was looking for the number
-that agreed with my hunch, not the one that tested it.
+There is one bias that I detected: initially, my intuition suggested that machine translation was slower at night shifts. Initially, I focused on the night bar of machine translation (127 min): thus, my hypothesis seemed proved. However, then I noticed that my English time at night was 109: night is slow for everybody since only about four agents work the night shift. It was a confirmation bias since I needed numbers that would confirm rather than check my hunch.
