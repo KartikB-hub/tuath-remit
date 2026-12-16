@@ -48,3 +48,19 @@ language. *Would have changed my mind:* nothing; the two-way split hid the main 
 *Criteria:* never make a night report slower than today. *What decided it:* F4: an override at night without a speaker
 waits for the morning (161 vs 109 minutes). *Would have changed my mind:* if night scam volume were too small to matter; it
 is about 9 reports a week below the line.
+
+## How I decide
+
+Looking back at the eight decisions above, I mostly decided in three steps. I started from instinct: I asked for a topic
+that was less obvious than consumer complaints, and I picked the translation question because the human story was
+clear to me. Then other people corrected me: Victor's feedback decided three things I would not have changed alone,
+keeping my first hunch, splitting the hidden figure three ways, and dropping the World Bank table. Last came the data:
+the 0.75 line, night cover and narrowing the team lead's request were all settled by numbers I could point to. AI did
+most of the building, but I treated what it said as a claim to test, not an answer. Its prediction (C3) was tested
+like any other claim, and its first two-way split was rejected.
+
+**One bias I caught in myself.** My hunch blamed night shifts on
+translation. When I first saw the hidden figure I looked only at the orange night bar (127 minutes) and felt proved
+right. Then I saw the blue English bar at night was 109 minutes: night is slow for everyone, mainly because only about
+four agents work it. That was confirmation bias. I was looking for the number that agreed with my hunch, not the one
+that tested it. Since then I check the comparison group first.
