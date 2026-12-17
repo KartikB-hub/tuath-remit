@@ -81,7 +81,7 @@ All files are in `analysis/outputs/`. Code: `analysis/analysis.py`. Every findin
 | K3 | Generator against anchors (extra check) | Compare misread rates and amounts with A1 to A3 | Tagalog 11.2% vs 10% published; mean amount €2,627 vs about €2,800 |
 | K4 | Totals reconcile | Group counts add to 11,168; mechanism shares add to 100%; confidence bands add to 3,492 | All reconcile |
 
-*(K2: OG to redo the slice by hand on paper before submission and photograph it as a human trace.)*
+*(K2 was also redone by hand on paper on 16 Dec 2026, following worked steps from the AI; see human trace 1 in the .zip.)*
 
 ## A6. What the data cannot tell me
 
