@@ -114,18 +114,18 @@ Screenshots: `report/screenshots/` (desktop and 390 px phone width).
 
 ## A9. AI-use log (consequential steps)
 
-| Step | What the AI (Claude) did | How I checked it | Accepted / corrected / qualified |
+| Step | What the AI (Claude) did | How it was checked, and by whom | Accepted / corrected / qualified |
 |---|---|---|---|
-| Topic proposals (8 Dec) | Drafted the CFPB topic, then the Tuath Remit topic | Lecturer feedback (10 Dec) | Accepted Tuath Remit; corrected hunch handling per feedback |
-| Generator | Wrote `generate.py` and `planted.md` | Compared with anchors (K3); tuned twice (data card) | Corrected (misread curve tuned to anchor A1) |
-| Anchors | Found Taira et al. (2021), UK Finance (2025), CSO (2023) | Opened each source page and copied the figures | Accepted; the CSO page has no Philippine or Nigerian counts, so A3 only anchors Brazil and India |
-| Starling quotes | Located paras 2.1, 4.28, 4.43 | Checked against the notice PDF | Qualified: para 2.5 does not mention missing alerts (that is 4.43), so I quote 4.43 |
-| Analysis | Wrote `analysis.py`, charts | Independent recomputation (K1), hand slice (K2), totals (K4) | Accepted |
-| Prediction C3 | Made a claim before analysis | Tested as a claim (A4) | Holds, but labelled as partly planted |
-| Pages | Built `app.html`, `index.html`, concern route | Six tests (A7), phone-width check | Corrected one status display bug and a phone-width table overflow |
+| Topic proposals (8 Dec) | Drafted the CFPB topic, then the Tuath Remit topic | By my lecturer (feedback, 10 Dec) | Accepted Tuath Remit; corrected hunch handling per feedback |
+| Generator | Wrote `generate.py` and `planted.md` | AI compared it with the anchors (K3) and tuned it twice (data card) | Corrected (misread curve tuned to anchor A1) |
+| Anchors | Found Taira et al. (2021), UK Finance (2025), CSO (2023) | AI opened each source page and copied the figures | Accepted; the CSO page has no Philippine or Nigerian counts, so A3 only anchors Brazil and India |
+| Starling quotes | Located paras 2.1, 4.28, 4.43 | AI checked each quote against the FCA notice | Qualified: para 2.5 does not mention missing alerts (that is 4.43), so 4.43 is quoted |
+| Analysis | Wrote `analysis.py`, charts | AI ran an independent recomputation (K1) and totals (K4); I redid the hand slice (K2) on paper | Accepted |
+| Prediction C3 | Made a claim before analysis | AI tested it as a claim against the data (A4) | Holds, but labelled as partly planted |
+| Pages | Built `app.html`, `index.html`, concern route | AI ran six tests (A7) and a phone-width check | Corrected one status display bug and a phone-width table overflow |
 | Translations | Wrote Tagalog, Portuguese, Hindi and Yoruba interface text | **Not checked by a native speaker** | Qualified: labelled as unchecked on both pages |
-| Drafts | Drafted appendix, report, memo, decision record | Read and edited by me | Edited. The Struggle entries were written by me without AI |
-| Closing audit | Drafted the hunch-against-findings part of the audit, with my lecturer's permission | Checked every number against summary.json | Qualified: what was hard and what I learned are written by me |
+| Drafts | Drafted appendix, report, memo, decision record | Read by me | Accepted. The Struggle entries are my own words (dictated); AI fixed only spelling and punctuation |
+| Closing audit | Drafted the hunch-against-findings part of the audit, with my lecturer's permission | AI checked every number against summary.json | Qualified: what was hard and what I learned are written by me |
 | "How I decide" | Drafted a first version, with my lecturer's permission | I wrote the final text myself | Rejected the AI wording; AI then corrected four terms and the cut-off last word |
 
 Full session links: `ai-log/sessions.md`.
